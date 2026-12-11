@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Injectable Medications 101 | VitalDose</title>
+<meta name="claude:search" content="An education page for VitalDose explaining injectable medications, with tabs for GLP-1s, hormone therapy, and peptides, plus expandable sections on self-injection, storage, monitoring, cost, and questions for a doctor. Navy and gray clinical look.">
+<style>
+:root{--navy:#14284b;--navy2:#1f3a68;--gray:#5f6b7a;--light:#eef1f5;--line:#d5dbe3;--white:#fff;--warn:#b42318;--warnbg:#fdf0ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--navy);background:var(--light);line-height:1.6}
+header{background:var(--navy);padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header b{color:var(--white);font-size:1.25rem}
+.brand{display:flex;align-items:center;gap:10px;color:var(--white);font-size:1.25rem;font-weight:700;text-decoration:none}.brand svg{width:28px;height:28px}
+nav a{color:#b9c4d6;text-decoration:none;margin-left:18px;font-size:.95rem}
+nav a:hover,nav a.on{color:var(--white);border-bottom:2px solid var(--white)}
+.hero{background:var(--navy2);color:var(--white);padding:40px 24px}
+.hero div{max-width:860px;margin:0 auto}
+.hero h1{margin:0 0 8px;font-size:2rem}
+.hero p{margin:0;color:#d5def0;max-width:620px}
+main{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+h2{margin:34px 0 12px;font-size:1.35rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{background:var(--white);color:var(--navy);border:1.5px solid var(--line);border-radius:99px;padding:9px 20px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.tabs button:focus-visible{outline:3px solid #8fa8d6;outline-offset:2px}
+.panel{display:none;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:24px}
+.panel.show{display:block}
+.panel h3{margin:0 0 6px}
+.panel h4{margin:18px 0 6px;color:var(--navy2)}
+.panel ul{margin:0;padding-left:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.box{background:var(--light);border-radius:10px;padding:14px 16px}
+.box h4{margin:0 0 6px}
+.alert{background:var(--warnbg);border-left:4px solid var(--warn);padding:12px 16px;border-radius:6px;margin-top:16px}
+details{background:var(--white);border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600}
+details[open] summary{border-bottom:1px solid var(--line)}
+details div{padding:12px 18px 16px}
+details ol,details ul{margin:0;padding-left:20px}
+.cta{background:var(--navy);color:var(--white);border-radius:12px;padding:26px;margin-top:34px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.cta h3{margin:0 0 4px}
+.cta p{margin:0;color:#c8d2e6}
+.cta a{background:var(--white);color:var(--navy);text-decoration:none;font-weight:600;padding:11px 20px;border-radius:8px;margin-left:6px}
+.note{font-size:.82rem;color:var(--gray);margin-top:24px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.cta a{margin:6px 6px 0 0}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l4 4M21 7l4 4M23 9L11 21M13 13l6 6M11 21l-4 4M7 25l-3 3M9 23l3 3"/></svg>VitalDose</a>
+<nav><a href="index.html">Home</a><a href="health-check.html">Health Check</a><a href="find-a-doctor.html">Find a Doctor</a><a href="injectables-education.html" class="on">Learn</a></nav></header>
+
+<div class="hero"><div><h1>Injectable Medications 101</h1><p>Plain-language answers about GLP-1s, hormone therapy, and peptides: what they do, who they’re for, and what to expect.</p></div></div>
+
+<main>
+<h2 style="margin-top:0">Choose a topic</h2>
+<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" aria-controls="p-glp" id="t-glp">GLP-1s</button>
+  <button role="tab" aria-selected="false" aria-controls="p-hor" id="t-hor">Hormone Therapy</button>
+  <button role="tab" aria-selected="false" aria-controls="p-pep" id="t-pep">Peptides</button>
+</div>
+
+<section class="panel show" id="p-glp" role="tabpanel" aria-labelledby="t-glp">
+  <h3>GLP-1 medications</h3>
+  <p>GLP-1 receptor agonists (and related drugs that also act on GIP) mimic gut hormones that help regulate blood sugar and appetite. They’re typically given as a once-weekly injection with a prefilled pen.</p>
+  <div class="grid">
+    <div class="box"><h4>Commonly prescribed for</h4><ul><li>Type 2 diabetes</li><li>Chronic weight management</li><li>Certain obesity-related conditions, such as sleep apnea or fatty liver disease, depending on the product</li></ul></div>
+    <div class="box"><h4>Common side effects</h4><ul><li>Nausea, vomiting, diarrhea, constipation</li><li>Reduced appetite</li><li>Usually strongest when starting or increasing a dose</li></ul></div>
+  </div>
+  <h4>What to know</h4>
+  <ul><li>Doses are usually started low and raised gradually.</li><li>They work best alongside nutrition, activity, and follow-up care.</li><li>Your doctor will track A1C, weight, and other health markers.</li><li>Stopping can lead to regained weight or higher blood sugar, so plan the long term with your doctor.</li></ul>
+  <div class="alert"><strong>Important safety information:</strong> Many GLP-1 medications carry a boxed warning about thyroid C-cell tumors. They are generally not used by people with a personal or family history of medullary thyroid carcinoma (MTC) or MEN 2, and are not recommended during pregnancy. Report severe or persistent abdominal pain to your doctor right away.</div>
+</section>
+
+<section class="panel" id="p-hor" role="tabpanel" aria-labelledby="t-hor">
+  <h3>Hormone therapy</h3>
+  <p>Hormone therapy replaces or supplements hormones the body isn’t making enough of, or supports gender-affirming care. Some forms are injected, on schedules from weekly to every several weeks depending on the hormone and formulation.</p>
+  <div class="grid">
+    <div class="box"><h4>Examples</h4><ul><li>Testosterone</li><li>Estrogen</li><li>Growth hormone</li><li>Gender-affirming hormone therapy</li><li>Injectable bone-building medications for osteoporosis</li></ul></div>
+    <div class="box"><h4>Before starting</h4><ul><li>Blood tests to confirm a deficiency or baseline levels</li><li>Review of symptoms, medications, and family history</li><li>A monitoring plan with regular follow-up labs</li></ul></div>
+  </div>
+  <h4>What to know</h4>
+  <ul><li>Symptoms like fatigue, mood changes, or hot flashes have many causes. Testing helps find the right one.</li><li>Benefits and risks depend on your age, health history, and the specific hormone.</li><li>Dose adjustments are common in the first months.</li></ul>
+  <div class="alert"><strong>Important safety information:</strong> A history of hormone-sensitive cancers (such as breast, prostate, or endometrial) or pregnancy plans can change whether hormone therapy is safe. Always share your full personal and family history with your doctor.</div>
+</section>
+
+<section class="panel" id="p-pep" role="tabpanel" aria-labelledby="t-pep">
+  <h3>Peptides</h3>
+  <p>Peptides are short chains of amino acids that act as signals in the body. Some are well-studied, FDA-approved medicines, including GLP-1s and certain osteoporosis and growth-related treatments.</p>
+  <div class="grid">
+    <div class="box"><h4>Approved and prescribed</h4><ul><li>Made and labeled under regulatory standards</li><li>Dose, purity, and safety have been studied</li><li>Prescribed and monitored by a licensed clinician</li></ul></div>
+    <div class="box"><h4>Unapproved or “research” peptides</h4><ul><li>Often sold online or at wellness shops</li><li>Purity, dose, and safety may be unverified</li><li>Claims about results are frequently unproven</li></ul></div>
+  </div>
+  <div class="alert"><strong>Be cautious:</strong> Products labeled “for research use only” are not meant for human use. Talk to a physician before using any peptide, and use only medications prescribed to you and dispensed by a licensed pharmacy.</div>
+</section>
+
+<h2>Using injectables safely</h2>
+<details open><summary>How self-injection works</summary><div>
+<ol><li>Wash your hands and check the medication name, dose, and expiration date.</li><li>Choose a site your care team recommends, and rotate sites each time.</li><li>Clean the skin and inject as directed in your product’s instructions.</li><li>Dispose of needles in a sharps container, never in loose trash.</li></ol>
+<p>Your pharmacist or nurse can walk you through your specific pen or syringe, and many will watch you practice first.</p></div></details>
+<details><summary>Storage and travel</summary><div>
+<ul><li>Unopened pens and vials are usually refrigerated. Follow your product label.</li><li>Don’t freeze, and keep away from heat and direct sunlight.</li><li>For travel, use an insulated case and carry medication in your hand luggage.</li></ul></div></details>
+<details><summary>Monitoring and follow-up</summary><div>
+<ul><li>Expect regular blood work, such as A1C, hormone levels, or organ function tests.</li><li>Keep a log of doses and symptoms to share with your doctor.</li><li>Call your doctor promptly about severe side effects.</li></ul></div></details>
+<details><summary>Cost and insurance</summary><div>
+<ul><li>Coverage for brand-name injectables varies widely by plan and diagnosis.</li><li>Ask your insurer about prior authorization, copay, and covered brands.</li><li>Ask your doctor’s office or pharmacist about manufacturer savings programs.</li></ul></div></details>
+<details><summary>Questions to ask your doctor</summary><div>
+<ul><li>Is this medication right for my diagnosis and health history?</li><li>What results are realistic, and how long will it take?</li><li>What side effects should I watch for, and when should I call?</li><li>What labs will I need, and how often?</li><li>What happens if I want to stop?</li></ul></div></details>
+<details><summary>Staying on schedule with The SmartPen</summary><div>
+<p>The SmartPen records when each dose is administered and logs it to a portal your physician can review. This helps you stay on schedule and helps your care team monitor your treatment and keep it safe.</p></div></details>
+
+<div class="cta"><div><h3>Ready for the next step?</h3><p>Take the health check or find a physician near you.</p></div>
+<div><a href="health-check.html">Take the Health Check</a><a href="find-a-doctor.html">Find a Doctor</a></div></div>
+
+<p class="note">This page is for general education only and is not medical advice, diagnosis, or a prescription. Only a licensed physician can decide whether an injectable medication is right for you. In an emergency, call 911.</p>
+</main>
+
+<script>
+(function(){
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function show(t){
+    tabs.forEach(function(b){
+      var on=b===t;b.setAttribute('aria-selected',on);
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('show',on);
+    });
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){show(b);});
+    b.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+      if(n){var t=tabs[(i+n+tabs.length)%tabs.length];t.focus();show(t);}
+    });
+  });
+})();
+</script>
+</body>
+</html>

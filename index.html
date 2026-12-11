@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitalDose | Expert Healthcare Solutions for Injectable Medications</title>
+<meta name="claude:search" content="Home page for VitalDose, a healthcare company for injectable medications. Shows an overview of its education hub, physician network, and The SmartPen dose-tracking pen, a section on the injectables crisis, and a three-step guide. Navy and gray clinical look with icon illustrations.">
+<style>
+:root{--navy:#14284b;--navy2:#1f3a68;--gray:#5f6b7a;--light:#eef1f5;--line:#d5dbe3;--white:#fff;--green:#3ddc84}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--navy);background:var(--white);line-height:1.6}
+a{color:inherit}
+header{background:var(--navy);padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;color:var(--white);font-size:1.3rem;font-weight:700;text-decoration:none}
+.brand svg{width:30px;height:30px}
+nav a{color:#b9c4d6;text-decoration:none;margin-left:18px;font-size:.95rem}
+nav a:hover,nav a.on{color:var(--white);border-bottom:2px solid var(--white)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:var(--white);padding:56px 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:2.5rem;line-height:1.15;margin:0 0 14px}
+.hero p{font-size:1.1rem;color:#d5def0;margin:0 0 26px}
+.hero svg{width:100%;height:auto;display:block}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:13px 26px;border-radius:8px;margin:0 10px 10px 0}
+.btn.p{background:var(--white);color:var(--navy)}
+.btn.s{border:1.5px solid var(--white);color:var(--white)}
+.btn.d{background:var(--navy);color:var(--white)}
+.btn:hover{opacity:.9}
+section{padding:56px 0}
+section.alt{background:var(--light)}
+h2{font-size:1.8rem;margin:0 0 8px}
+.sub{color:var(--gray);margin:0 0 28px;max-width:660px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:24px;text-decoration:none;display:block;transition:.15s}
+a.card:hover{box-shadow:0 8px 22px rgba(20,40,75,.12);transform:translateY(-2px)}
+.card h3{margin:14px 0 6px;font-size:1.15rem}
+.card p{margin:0;color:var(--gray);font-size:.95rem}
+.ic{width:60px;height:60px;border-radius:16px;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center}
+.ic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic.lt{background:var(--light);color:var(--navy)}
+.step{position:relative}
+.step .n{position:absolute;top:18px;right:20px;font-size:2.2rem;font-weight:700;color:var(--line)}
+.more{display:inline-block;margin-top:12px;font-weight:600;color:var(--navy2);font-size:.92rem}
+.crisis .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:6px}
+.tile{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:12px;padding:22px}
+.tile .big{font-size:2.1rem;font-weight:700;line-height:1.1;margin:12px 0 4px}
+.tile p{margin:0;color:var(--gray);font-size:.93rem}
+.src{font-size:.78rem;color:var(--gray);margin:18px 0 0}
+.src a{color:var(--navy2)}
+.pen-sec{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
+.stage{background:var(--navy);border-radius:16px;padding:34px 20px}
+.stage svg{width:100%;height:auto;display:block}
+.flow{display:flex;align-items:center;gap:8px;color:#b9c4d6;font-size:.8rem;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.flow .b{background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;color:var(--white)}
+.feat{list-style:none;padding:0;margin:18px 0 24px}
+.feat li{padding:9px 0 9px 34px;position:relative;border-bottom:1px solid var(--line);font-weight:600}
+.feat li::before{content:"✓";position:absolute;left:0;top:10px;width:22px;height:22px;border-radius:50%;background:var(--navy);color:var(--white);text-align:center;font-size:.8rem;line-height:22px}
+.cta{background:var(--navy);color:var(--white);text-align:center;padding:52px 20px}
+.cta h2{margin-bottom:8px}
+.cta p{color:#c8d2e6;margin:0 0 22px}
+footer{background:#0e1d38;color:#9aa8bf;padding:26px 20px;font-size:.82rem}
+footer p{max-width:980px;margin:0 auto 6px}
+@media(max-width:800px){.cards,.crisis .tiles{grid-template-columns:1fr}.pen-sec,.hero .wrap{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v15H6a2 2 0 00-2 2zM4 20a2 2 0 012-2h13M9 7h6M9 11h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M18 5v6M15 8h6"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><rect x="2" y="9" width="16" height="6" rx="3"/><path d="M18 11h4M18 13h4M6 12h5"/><circle cx="14.5" cy="12" r=".6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16l4-5 3 3 5-7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+</svg>
+
+<header>
+  <a class="brand" href="index.html">
+    <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l4 4M21 7l4 4M23 9L11 21M13 13l6 6M11 21l-4 4M7 25l-3 3M9 23l3 3"/></svg>
+    VitalDose
+  </a>
+  <nav><a href="index.html" class="on">Home</a><a href="health-check.html">Health Check</a><a href="find-a-doctor.html">Find a Doctor</a><a href="injectables-education.html">Learn</a></nav>
+</header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Expert Healthcare Solutions for Injectable Medications</h1>
+    <p>Learn, find a physician, and stay on track with The SmartPen.</p>
+    <a class="btn p" href="health-check.html">Take the Health Check</a><a class="btn s" href="#smartpen">Meet The SmartPen</a>
+  </div>
+  <svg viewBox="0 0 440 340" role="img" aria-label="The SmartPen sending dose data to a phone showing a dose log">
+    <circle cx="220" cy="170" r="150" fill="rgba(255,255,255,.07)"/>
+    <rect x="262" y="24" width="150" height="292" rx="26" fill="#fff"/>
+    <rect x="274" y="42" width="126" height="258" rx="16" fill="#eef1f5"/>
+    <rect x="274" y="42" width="126" height="34" rx="14" fill="#14284b"/>
+    <text x="337" y="64" text-anchor="middle" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#fff">Dose Log</text>
+    <rect x="288" y="92" width="98" height="64" rx="8" fill="#fff"/>
+    <rect x="298" y="124" width="12" height="22" rx="3" fill="#1f3a68"/><rect x="318" y="112" width="12" height="34" rx="3" fill="#1f3a68"/><rect x="338" y="104" width="12" height="42" rx="3" fill="#1f3a68"/><rect x="358" y="118" width="12" height="28" rx="3" fill="#3ddc84"/>
+    <g fill="#3ddc84"><circle cx="298" cy="182" r="7"/><circle cx="298" cy="214" r="7"/><circle cx="298" cy="246" r="7"/></g>
+    <g fill="#c9d1dc"><rect x="312" y="177" width="70" height="8" rx="4"/><rect x="312" y="209" width="58" height="8" rx="4"/><rect x="312" y="241" width="66" height="8" rx="4"/></g>
+    <g transform="translate(24 214) rotate(-16)">
+      <rect x="16" y="0" width="210" height="46" rx="23" fill="#f4f6fa"/>
+      <rect x="0" y="19" width="22" height="8" rx="4" fill="#c0c8d4"/>
+      <rect x="164" y="0" width="62" height="46" rx="12" fill="#1f3a68"/>
+      <rect x="52" y="10" width="62" height="26" rx="6" fill="#14284b"/>
+      <text x="83" y="28" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="700" fill="#7be0a6">DOSE ✓</text>
+      <circle cx="136" cy="23" r="6" fill="#3ddc84"/>
+    </g>
+    <path d="M214 196 C 236 176, 244 170, 262 164" fill="none" stroke="#7be0a6" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round"/>
+  </svg>
+</div></div>
+
+<section><div class="wrap">
+  <h2>Who We Are</h2>
+  <p class="sub">Education, physicians, and technology, all working together for safer injectable care.</p>
+  <div class="cards">
+    <a class="card" href="injectables-education.html"><div class="ic"><svg><use href="#i-book"/></svg></div><h3>Education Hub</h3><p>Plain-language guides to GLP-1s, hormone therapy, and peptides.</p><span class="more">Start learning →</span></a>
+    <a class="card" href="find-a-doctor.html"><div class="ic"><svg><use href="#i-doc"/></svg></div><h3>Physician Network</h3><p>Find licensed doctors near you who can prescribe and monitor treatment.</p><span class="more">Find a doctor →</span></a>
+    <a class="card" href="#smartpen"><div class="ic"><svg><use href="#i-pen"/></svg></div><h3>Introducing: The SmartPen</h3><p>An injectable pen that tracks every dose and shares it with your care team.</p><span class="more">See how it works →</span></a>
+  </div>
+</div></section>
+
+<section class="alt crisis"><div class="wrap">
+  <h2>The Injectables Crisis</h2>
+  <p class="sub">Injectable medications are changing lives, but around the world, dosing errors, fake products, and unmonitored use are putting patients at risk. That’s what sparked VitalDose.</p>
+  <div class="tiles">
+    <div class="tile"><div class="ic lt"><svg><use href="#i-chart"/></svg></div><div class="big">~1,500%</div><p>rise in U.S. poison center calls linked to injectable weight-loss drugs since 2019.</p></div>
+    <div class="tile"><div class="ic lt"><svg><use href="#i-clock"/></svg></div><div class="big">Dosing errors</div><p>The most common calls involve doses taken too close together or too much at once.</p></div>
+    <div class="tile"><div class="ic lt"><svg><use href="#i-ban"/></svg></div><div class="big">Fake &amp; unapproved</div><p>Regulators in the U.S., U.K., and Australia have warned about counterfeit and unapproved injectables sold online.</p></div>
+  </div>
+  <p class="src">Sources: <a href="https://poisoncenters.org/track/GLP-1" target="_blank" rel="noopener">America’s Poison Centers</a> · <a href="https://www.fda.gov/drugs/drug-alerts-and-statements/fdas-concerns-unapproved-glp-1-drugs-used-weight-loss" target="_blank" rel="noopener">U.S. FDA</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>How VitalDose Works</h2>
+  <p class="sub">Three simple steps to find out where you stand.</p>
+  <div class="cards">
+    <a class="card step" href="health-check.html"><span class="n">1</span><div class="ic"><svg><use href="#i-check"/></svg></div><h3>Take the Health Check</h3><p>A few questions tell you whether to learn more or see a physician.</p></a>
+    <a class="card step" href="find-a-doctor.html"><span class="n">2</span><div class="ic"><svg><use href="#i-pin"/></svg></div><h3>Learn or find a doctor</h3><p>Explore our guides, or search any ZIP code for physicians nearby.</p></a>
+    <a class="card step" href="#smartpen"><span class="n">3</span><div class="ic"><svg><use href="#i-shield"/></svg></div><h3>Stay on track</h3><p>The SmartPen helps you and your doctor monitor use over time.</p></a>
+  </div>
+</div></section>
+
+<section class="alt" id="smartpen"><div class="wrap pen-sec">
+  <div class="stage">
+    <svg viewBox="0 0 400 190" role="img" aria-label="The SmartPen logs a dose and uploads it to a portal shared by patient and provider">
+      <g transform="translate(28 34) rotate(-6)">
+        <rect x="16" y="0" width="230" height="52" rx="26" fill="#f4f6fa"/>
+        <rect x="0" y="22" width="22" height="9" rx="4" fill="#c0c8d4"/>
+        <rect x="180" y="0" width="66" height="52" rx="14" fill="#1f3a68"/>
+        <rect x="52" y="12" width="70" height="28" rx="7" fill="#14284b"/>
+        <text x="87" y="31" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="#7be0a6">DOSE ✓</text>
+        <circle cx="148" cy="26" r="7" fill="#3ddc84"/>
+      </g>
+      <g stroke="#7be0a6" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="3 7"><path d="M250 74 C 280 70, 296 66, 318 58"/><path d="M250 90 C 280 100, 296 116, 318 128"/></g>
+      <g fill="#fff"><circle cx="340" cy="46" r="15"/><path d="M314 84c0-12 11-20 26-20s26 8 26 20z"/><circle cx="340" cy="132" r="15"/><path d="M314 170c0-12 11-20 26-20s26 8 26 20z"/></g>
+      <path d="M333 46h14M340 39v14" stroke="#1f3a68" stroke-width="3" stroke-linecap="round"/>
+      <text x="340" y="22" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" fill="#b9c4d6">Provider</text>
+      <text x="340" y="186" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" fill="#b9c4d6">Patient</text>
+    </svg>
+    <div class="flow"><span class="b">Dose taken</span>→<span class="b">Logged by pen</span>→<span class="b">Shared portal</span></div>
+  </div>
+  <div>
+    <h2>Introducing: The SmartPen</h2>
+    <p class="sub" style="margin-bottom:0">A redesigned injectable pen that tracks dosages and uploads the data to a portal that both patient and provider can access.</p>
+    <ul class="feat">
+      <li>Automatic dose tracking</li>
+      <li>One portal for patient and provider</li>
+      <li>Monitoring for potential misuse</li>
+    </ul>
+    <a class="btn d" href="http://192.168.4.1/">Patient &amp; Provider Portal</a>
+  </div>
+</div></section>
+
+<div class="cta">
+  <h2>Not sure where to start?</h2>
+  <p>The Health Check takes about three minutes and points you to the right next step.</p>
+  <a class="btn p" href="health-check.html">Take the Health Check</a><a class="btn s" href="injectables-education.html">Read the guides</a>
+</div>
+
+<footer>
+  <p>© VitalDose. Expert Healthcare Solutions for Injectable Medications.</p>
+  <p>VitalDose provides general education and is not a substitute for professional medical advice, diagnosis, or treatment. Only a licensed physician can decide whether an injectable medication is right for you. In an emergency, call 911.</p>
+</footer>
+</body>
+</html>
