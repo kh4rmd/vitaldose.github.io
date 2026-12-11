@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Check | VitalDose</title>
+<meta name="claude:search" content="A 15-question health screening quiz for VitalDose with yes/no and multiple-choice answers, a progress bar, and a results panel. Points the person either to learn about injectable medications or to talk with a physician. Navy and gray clinical look.">
+<style>
+:root{--navy:#14284b;--navy2:#1f3a68;--gray:#5f6b7a;--light:#eef1f5;--line:#d5dbe3;--white:#fff;--warn:#b42318;--warnbg:#fdf0ee;--ok:#1f3a68;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--navy);background:var(--light);line-height:1.55}
+header{background:var(--navy);padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--white);font-size:1.25rem;font-weight:700;text-decoration:none}.brand svg{width:28px;height:28px}
+nav a{color:#b9c4d6;text-decoration:none;margin-left:18px;font-size:.95rem}
+nav a:hover,nav a.on{color:var(--white);border-bottom:2px solid var(--white)}
+main{max-width:780px;margin:0 auto;padding:28px 16px 60px}
+h1{margin:0 0 6px;font-size:1.8rem}
+.lead{color:var(--gray);margin:0 0 20px}
+.progress{position:sticky;top:0;background:var(--light);padding:10px 0;z-index:5}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--navy2);transition:width .25s}
+.count{font-size:.8rem;color:var(--gray);margin-top:4px}
+fieldset.section{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 18px}
+legend{font-weight:700;font-size:1.05rem;padding:0 8px;color:var(--white);background:var(--navy);border-radius:6px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:inline-block;padding:8px 16px;border:1.5px solid var(--line);border-radius:99px;font-size:.92rem;background:var(--white);color:var(--navy);transition:.15s}
+.opts input:checked + span{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.opts input:focus-visible + span{outline:3px solid #8fa8d6;outline-offset:2px}
+.opts label:hover span{border-color:var(--navy2)}
+.q.missing{background:var(--warnbg);border-radius:8px;padding-left:10px;padding-right:10px}
+button.submit{background:var(--navy);color:var(--white);border:0;border-radius:8px;padding:14px 28px;font-size:1rem;font-weight:600;cursor:pointer}
+button.submit:hover{background:var(--navy2)}
+button.ghost{background:none;border:1.5px solid var(--navy);color:var(--navy);border-radius:8px;padding:12px 22px;font-weight:600;cursor:pointer;margin-left:8px}
+.err{color:var(--warn);font-weight:600;margin-top:6px}.err:empty{display:none}
+#result{display:none;background:var(--white);border:2px solid var(--navy);border-radius:12px;padding:26px;margin-top:10px}
+#result h2{margin-top:0}
+#result .tag{display:inline-block;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;background:var(--navy);color:var(--white);padding:3px 10px;border-radius:99px;margin-bottom:8px}
+#result.consult .tag{background:var(--warn)}
+#result ul{padding-left:20px}
+.cta{display:inline-block;background:var(--navy);color:var(--white);text-decoration:none;padding:12px 24px;border-radius:8px;font-weight:600;margin-top:8px}
+.crisis{background:var(--warnbg);border-left:4px solid var(--warn);padding:12px 16px;border-radius:6px;margin:16px 0}
+.note{font-size:.82rem;color:var(--gray);margin-top:22px}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l4 4M21 7l4 4M23 9L11 21M13 13l6 6M11 21l-4 4M7 25l-3 3M9 23l3 3"/></svg>VitalDose</a>
+<nav><a href="index.html">Home</a><a href="health-check.html" class="on">Health Check</a><a href="find-a-doctor.html">Find a Doctor</a><a href="injectables-education.html">Learn</a></nav></header>
+<main>
+<h1>Is an injectable medication right for you?</h1>
+<p class="lead">Answer 15 quick questions. We’ll tell you whether to learn more about injectable medications first, or to talk with a physician. This is an educational screening, not a diagnosis.</p>
+
+<div class="progress"><div class="bar"><div id="fill"></div></div><div class="count" id="count">0 of 15 answered</div><div class="err" id="err" role="alert"></div></div>
+
+<form id="form" novalidate>
+
+<fieldset class="section"><legend>Metabolic Medications</legend>
+<div class="q" data-k="m1" data-yes="need"><p>Have you been diagnosed with Type 2 diabetes, prediabetes, obstructive sleep apnea, or fatty liver disease (MASH)?</p><div class="opts"><label><input type="radio" name="m1" value="yes"><span>Yes</span></label><label><input type="radio" name="m1" value="no"><span>No</span></label></div></div>
+<div class="q" data-k="m2" data-yes="need"><p>Have structured diet, exercise, or oral medications failed to bring your blood sugar (A1C) or weight into a healthy range?</p><div class="opts"><label><input type="radio" name="m2" value="yes"><span>Yes</span></label><label><input type="radio" name="m2" value="no"><span>No</span></label></div></div>
+</fieldset>
+
+<fieldset class="section"><legend>Sex, Growth, or Bone Hormones</legend>
+<div class="q" data-k="h1" data-yes="need"><p>Have recent lab tests confirmed a clinical hormone deficiency (e.g., low testosterone, low estrogen, growth hormone deficiency), or are you seeking gender-affirming hormone therapy?</p><div class="opts"><label><input type="radio" name="h1" value="yes"><span>Yes</span></label><label><input type="radio" name="h1" value="no"><span>No</span></label></div></div>
+<div class="q" data-k="h2" data-yes="need"><p>Are you experiencing persistent symptoms (severe fatigue, loss of muscle mass, hot flashes, mood changes, or low bone density/osteoporosis) that haven’t improved with non-injectable treatments?</p><div class="opts"><label><input type="radio" name="h2" value="yes"><span>Yes</span></label><label><input type="radio" name="h2" value="no"><span>No</span></label></div></div>
+</fieldset>
+
+<fieldset class="section"><legend>Safety &amp; Contraindication</legend>
+<div class="q" data-k="s1" data-yes="safety"><p>Do you or any close blood relatives have a history of medullary thyroid carcinoma (MTC), Multiple Endocrine Neoplasia syndrome type 2 (MEN 2), or hormone-sensitive cancers (such as breast, prostate, or endometrial cancer)?</p><div class="opts"><label><input type="radio" name="s1" value="yes"><span>Yes</span></label><label><input type="radio" name="s1" value="no"><span>No</span></label></div></div>
+<div class="q" data-k="s2" data-yes="safety"><p>Are you currently pregnant, breastfeeding, or planning to become pregnant within the next few months?</p><div class="opts"><label><input type="radio" name="s2" value="yes"><span>Yes</span></label><label><input type="radio" name="s2" value="no"><span>No</span></label></div></div>
+</fieldset>
+
+<fieldset class="section"><legend>Mental Health, Body Image &amp; Motivations</legend>
+<div class="q" data-k="b1" data-yes="mental"><p>Have friends, family, or healthcare professionals expressed concern about your weight, eating habits, or desire for hormone treatments?</p><div class="opts"><label><input type="radio" name="b1" value="yes"><span>Yes</span></label><label><input type="radio" name="b1" value="no"><span>No</span></label></div></div>
+<div class="q" data-k="b2" data-yes="mental"><p>Do you have a current or past history of an eating disorder (such as anorexia, bulimia, or binge eating disorder), or frequent cycles of extreme dieting and restriction?</p><div class="opts"><label><input type="radio" name="b2" value="yes"><span>Yes</span></label><label><input type="radio" name="b2" value="no"><span>No</span></label></div></div>
+<div class="q" data-k="b3" data-yes="mental"><p>What sparked your interest in this medication right now? Are your goals driven by medical health targets (like lab results) or by appearance and social comparison?</p><div class="opts"><label><input type="radio" name="b3" value="no"><span>Mostly medical targets</span></label><label><input type="radio" name="b3" value="mix"><span>A mix of both</span></label><label><input type="radio" name="b3" value="yes"><span>Mostly appearance or comparison</span></label></div></div>
+<div class="q" data-k="b4" data-yes="mental" data-crisis="1"><p>Do you have an untreated psychiatric condition, or a history of severe mood swings, depression, or suicidal thoughts that could be destabilized by sudden hormonal shifts or rapid metabolic changes?</p><div class="opts"><label><input type="radio" name="b4" value="yes"><span>Yes</span></label><label><input type="radio" name="b4" value="no"><span>No</span></label></div></div>
+<div class="q" data-k="b5" data-yes="mental"><p>If physical results from this medication were slower or more subtle than you hoped, how would you cope?</p><div class="opts"><label><input type="radio" name="b5" value="no"><span>I’d stay patient and keep going</span></label><label><input type="radio" name="b5" value="unsure"><span>I’m not sure</span></label><label><input type="radio" name="b5" value="yes"><span>I’d be very discouraged or distressed</span></label></div></div>
+</fieldset>
+
+<fieldset class="section"><legend>Current Regimen</legend>
+<div class="q" data-k="r1" data-yes="pract"><p>Are you taking daily pills (like metformin, oral hormone replacements, or osteoporosis tablets) that cause severe stomach upset, nausea, or difficulty swallowing?</p><div class="opts"><label><input type="radio" name="r1" value="yes"><span>Yes</span></label><label><input type="radio" name="r1" value="no"><span>No</span></label></div></div>
+<div class="q" data-k="r2" data-yes="pract"><p>Do you struggle to remember daily pills or follow strict timing rules (such as taking medications on an empty stomach), making a once-weekly or monthly injection more practical?</p><div class="opts"><label><input type="radio" name="r2" value="yes"><span>Yes</span></label><label><input type="radio" name="r2" value="no"><span>No</span></label></div></div>
+</fieldset>
+
+<fieldset class="section"><legend>Practical &amp; Financial Readiness</legend>
+<div class="q" data-k="p1" data-no="ready"><p>Are you comfortable self-injecting using a prefilled pen or syringe, and do you have reliable access to refrigeration to store unopened pens or vials?</p><div class="opts"><label><input type="radio" name="p1" value="yes"><span>Yes</span></label><label><input type="radio" name="p1" value="no"><span>No</span></label></div></div>
+<div class="q" data-k="p2" data-no="ready"><p>Are you prepared for ongoing monitoring (regular blood work to track hormone levels, A1C, or organ function), and have you checked whether your insurance covers injectable brand-name therapies?</p><div class="opts"><label><input type="radio" name="p2" value="yes"><span>Yes</span></label><label><input type="radio" name="p2" value="no"><span>No</span></label></div></div>
+</fieldset>
+
+<button type="submit" class="submit">See my result</button>
+<button type="button" class="ghost" id="resetBtn">Start over</button>
+</form>
+
+<section id="result" aria-live="polite"></section>
+
+<p class="note">This assessment does not provide medical advice, diagnosis, or a prescription. Only a licensed physician can decide whether an injectable medication is appropriate for you. If you are in a medical emergency, call 911.</p>
+</main>
+
+<script>
+(function(){
+  var form=document.getElementById('form'),res=document.getElementById('result'),
+      err=document.getElementById('err'),fill=document.getElementById('fill'),
+      count=document.getElementById('count'),qs=[].slice.call(document.querySelectorAll('.q')),
+      total=qs.length;
+
+  function val(k){var c=form.querySelector('input[name="'+k+'"]:checked');return c?c.value:null;}
+  function progress(){
+    var n=qs.filter(function(q){return val(q.dataset.k);}).length;
+    fill.style.width=(n/total*100)+'%';
+    count.textContent=n+' of '+total+' answered';
+  }
+  form.addEventListener('change',function(e){
+    var q=e.target.closest('.q'); if(q) q.classList.remove('missing');
+    progress();
+  });
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var missing=qs.filter(function(q){return !val(q.dataset.k);});
+    qs.forEach(function(q){q.classList.toggle('missing',missing.indexOf(q)>-1);});
+    if(missing.length){
+      err.textContent='Please answer the highlighted question'+(missing.length>1?'s':'')+'.';
+      missing[0].scrollIntoView({block:'center'});
+      return;
+    }
+    err.textContent='';
+    score();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    HTMLFormElement.prototype.reset.call(form);res.style.display='none';err.textContent='';
+    qs.forEach(function(q){q.classList.remove('missing');});
+    progress();window.scrollTo(0,0);
+  });
+
+  function score(){
+    var need=0,safety=[],mental=[],notReady=0,pill=0,crisis=false;
+    qs.forEach(function(q){
+      var v=val(q.dataset.k),yes=q.dataset.yes;
+      if(yes==='need'&&v==='yes')need++;
+      if(yes==='safety'&&v==='yes')safety.push(q.dataset.k);
+      if(yes==='mental'&&(v==='yes'||v==='unsure'||v==='mix'))mental.push({k:q.dataset.k,v:v});
+      if(yes==='pract'&&v==='yes')pill++;
+      if(q.dataset.no==='ready'&&v==='no')notReady++;
+      if(q.dataset.crisis&&v==='yes')crisis=true;
+    });
+
+    var reasons=[];
+    if(safety.length)reasons.push('Your answers include a safety factor (a relevant family or personal cancer history, or pregnancy/breastfeeding) that must be reviewed by a physician before any injectable is considered.');
+    if(mental.length)reasons.push('Some of your answers about eating habits, mental health, motivations, or expectations suggest you would benefit from a conversation with a healthcare professional first. Support around these topics helps keep treatment safe.');
+    if(need>0)reasons.push('You reported a diagnosis, lab finding, or symptoms that a physician can evaluate to decide whether an injectable is medically appropriate.');
+
+    var consult=reasons.length>0,h='';
+    if(consult){
+      h+='<span class="tag">Recommended next step</span><h2>Talk with a physician</h2>'+
+        '<p>Based on your answers, a consultation with a physician is the right next step before using any injectable medication.</p><ul>'+
+        reasons.map(function(r){return '<li>'+r+'</li>';}).join('')+'</ul>';
+      if(crisis)h+='<div class="crisis"><strong>If you are having thoughts of suicide or self-harm,</strong> please call or text 988 (Suicide &amp; Crisis Lifeline) right away, or call 911 in an emergency.</div>';
+      if(pill||notReady)h+='<p>Bring up these practical points with your physician too: '+
+        (pill?'trouble with daily pills; ':'')+(notReady?'self-injection comfort, storage, monitoring, or insurance coverage.':'')+'</p>';
+      h+='<a class="cta" href="find-a-doctor.html">Find a doctor near you</a>';
+      res.className='consult';
+    }else{
+      h+='<span class="tag">Recommended next step</span><h2>Learn about injectable medications</h2>'+
+        '<p>Your answers don’t point to a medical need or safety concern that calls for a physician visit right now. The best next step is to learn how injectable medications work, including GLP-1s, hormone therapy, and peptides, so you can decide whether to explore them further.</p>';
+      if(notReady)h+='<p>You also noted some practical questions (self-injection, storage, monitoring, or insurance). Our education page covers each of these.</p>';
+      h+='<p>If your health, symptoms, or goals change, retake this check or speak with a physician at any time.</p>'+
+        '<a class="cta" href="injectables-education.html">Start learning</a>';
+      res.className='learn';
+    }
+    res.innerHTML=h;res.style.display='block';
+    res.scrollIntoView({block:'start'});
+  }
+})();
+</script>
+</body>
+</html>

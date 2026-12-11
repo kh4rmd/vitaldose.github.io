@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a Doctor | VitalDose</title>
+<meta name="claude:search" content="A doctor-finder page for VitalDose with a ZIP code search box and a specialty filter. Shows a list of physician cards with address, phone, and directions links. Navy and gray clinical look. Currently shows sample listings in demo mode.">
+<style>
+:root{--navy:#14284b;--navy2:#1f3a68;--gray:#5f6b7a;--light:#eef1f5;--line:#d5dbe3;--white:#fff;--warn:#b42318;--warnbg:#fdf0ee}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Helvetica,Arial,sans-serif;color:var(--navy);background:var(--light);line-height:1.55}
+header{background:var(--navy);padding:16px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header b{color:var(--white);font-size:1.25rem}
+.brand{display:flex;align-items:center;gap:10px;color:var(--white);font-size:1.25rem;font-weight:700;text-decoration:none}.brand svg{width:28px;height:28px}
+nav a{color:#b9c4d6;text-decoration:none;margin-left:18px;font-size:.95rem}
+nav a:hover,nav a.on{color:var(--white);border-bottom:2px solid var(--white)}
+main{max-width:860px;margin:0 auto;padding:28px 16px 60px}
+h1{margin:0 0 6px;font-size:1.8rem}
+.lead{color:var(--gray);margin:0 0 20px}
+.loc{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px}
+.status{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.status p{margin:0;flex:1;min-width:200px}
+.status.bad{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px}
+.search{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:end}
+label{font-size:.8rem;font-weight:600;color:var(--gray);display:block;margin-bottom:4px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;font:inherit;color:var(--navy);background:var(--white)}
+input:focus,select:focus{outline:3px solid #8fa8d6;border-color:var(--navy2)}
+button{background:var(--navy);color:var(--white);border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer}
+button:hover{background:var(--navy2)}
+button.ghost{background:none;color:var(--navy);border:1.5px solid var(--navy)}
+button:disabled{opacity:.6;cursor:wait}
+.meta{margin:18px 2px 8px;color:var(--gray);font-size:.9rem}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.card h3{margin:0 0 2px;font-size:1.1rem}
+.card p{margin:2px 0;color:var(--gray);font-size:.92rem}
+.chip{display:inline-block;background:var(--navy);color:var(--white);border-radius:99px;padding:2px 11px;font-size:.78rem;margin-top:6px}
+.chip.near{background:#2d7a4f}
+.side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.side a{text-decoration:none;font-weight:600;font-size:.9rem;padding:9px 16px;border-radius:8px}
+.side .b1{background:var(--navy);color:var(--white)}
+.side .b2{border:1.5px solid var(--navy);color:var(--navy)}
+.empty{background:var(--white);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--gray)}
+.banner{background:#fff8e6;border-left:4px solid #c58b00;padding:10px 14px;border-radius:6px;font-size:.85rem;margin-top:16px}
+.note{font-size:.82rem;color:var(--gray);margin-top:22px}
+@media(max-width:680px){.search{grid-template-columns:1fr}.side{align-items:flex-start;flex-direction:row}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 4l4 4M21 7l4 4M23 9L11 21M13 13l6 6M11 21l-4 4M7 25l-3 3M9 23l3 3"/></svg>VitalDose</a>
+<nav><a href="index.html">Home</a><a href="health-check.html">Health Check</a><a href="find-a-doctor.html" class="on">Find a Doctor</a><a href="injectables-education.html">Learn</a></nav></header>
+<main>
+<h1>Find a doctor near you</h1>
+<p class="lead">Physicians who can evaluate whether an injectable medication is right for you and monitor your treatment.</p>
+
+<section class="loc">
+  <div class="status" id="status" aria-live="polite">
+    <p id="statusText">To show doctors near you, we’ll ask your browser for your location. We only use it to find nearby providers and don’t store it.</p>
+    <button type="button" id="locBtn">Use my location</button>
+  </div>
+  <form class="search" id="f">
+    <div><label for="zip">Or enter your ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" pattern="\d{5}" placeholder="e.g. 35007" autocomplete="postal-code"></div>
+    <div><label for="sp">Specialty</label>
+      <select id="sp"><option value="all">All relevant specialties</option><option value="endo">Endocrinology</option><option value="fam">Family Medicine</option><option value="int">Internal Medicine</option><option value="ob">Obstetrics &amp; Gynecology</option><option value="uro">Urology</option></select></div>
+    <button type="submit" id="go">Search</button>
+  </form>
+</section>
+
+<div class="banner" id="demo" hidden><strong>Demo mode.</strong> No provider service is connected yet, so these are sample listings. Set <code>PROVIDER_ENDPOINT</code> in the script (see the setup note in the reply) to show real doctors.</div>
+
+<div class="meta" id="meta" aria-live="polite"></div>
+<div id="list"></div>
+
+<p class="note">Provider data comes from the public CMS NPI Registry. A listing does not mean a provider prescribes injectable medications, accepts new patients, or takes your insurance. Call to confirm. VitalDose does not endorse any provider and this is not medical advice. In an emergency, call 911.</p>
+</main>
+
+<script>
+// Set to your server-side proxy for the NPI Registry (see npi-proxy-worker.js). Leave "" for demo mode.
+var PROVIDER_ENDPOINT = "https://vitaldose-providers.kharmyn-duncombe.workers.dev/";
+
+var SPEC = {
+  endo:["Endocrinology, Diabetes & Metabolism"],
+  fam:["Family Medicine"],
+  int:["Internal Medicine"],
+  ob:["Obstetrics & Gynecology"],
+  uro:["Urology"]
+};
+SPEC.all = SPEC.endo.concat(SPEC.fam, SPEC.int);
+
+var DEMO=[
+ {name:"Dr. Sample One, MD",desc:"Endocrinology, Diabetes & Metabolism",addr:"100 Sample St",city:"Birmingham",st:"AL",zip:"35203",phone:"5550100101",npi:""},
+ {name:"Dr. Sample Two, DO",desc:"Family Medicine",addr:"200 Sample Ave",city:"Alabaster",st:"AL",zip:"35007",phone:"5550100102",npi:""},
+ {name:"Dr. Sample Three, MD",desc:"Internal Medicine",addr:"300 Sample Rd",city:"Hoover",st:"AL",zip:"35244",phone:"5550100103",npi:""}
+];
+
+var $=function(i){return document.getElementById(i);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function cap(s){return String(s||"").toLowerCase().replace(/\b[a-z]/g,function(c){return c.toUpperCase();});}
+function setStatus(msg,bad,hideBtn){
+  $('statusText').textContent=msg;
+  $('status').className='status'+(bad?' bad':'');
+  $('locBtn').hidden=!!hideBtn;
+}
+
+/* ---- Location ---- */
+function askLocation(){
+  if(!navigator.geolocation){setStatus("Your browser doesn’t support location. Please enter your ZIP code.",true,true);return;}
+  $('locBtn').disabled=true;
+  setStatus("Waiting for your browser’s location permission…",false,false);
+  navigator.geolocation.getCurrentPosition(function(pos){
+    $('locBtn').disabled=false;
+    setStatus("Location found. Looking up your area…");
+    reverseGeocode(pos.coords.latitude,pos.coords.longitude).then(function(zip){
+      $('zip').value=zip;
+      setStatus("Showing doctors near ZIP "+zip+".",false,false);
+      search();
+    }).catch(function(){
+      setStatus("We found you, but couldn’t work out your ZIP code. Please enter it below.",true,false);
+    });
+  },function(err){
+    $('locBtn').disabled=false;
+    var m=err.code===1?"Location access is blocked. To turn it on, click the lock or tune icon in your browser’s address bar, allow Location, then press “Use my location”. Or just enter your ZIP code below."
+         :err.code===3?"Finding your location took too long. Try again, or enter your ZIP code below."
+         :"We couldn’t determine your location. Please enter your ZIP code below.";
+    setStatus(m,true,false);
+  },{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
+}
+function reverseGeocode(lat,lon){
+  var u="https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&lat="+lat+"&lon="+lon;
+  return fetch(u,{headers:{Accept:"application/json"}}).then(function(r){
+    if(!r.ok)throw new Error("geocode");return r.json();
+  }).then(function(j){
+    var z=j&&j.address&&j.address.postcode;
+    z=z&&String(z).match(/\d{5}/);
+    if(!z)throw new Error("nozip");return z[0];
+  });
+}
+
+/* ---- Providers ---- */
+function npiQuery(zip,tax){
+  var u=PROVIDER_ENDPOINT+"?postal_code="+encodeURIComponent(zip)+"&taxonomy_description="+encodeURIComponent(tax)+"&limit=20";
+  return fetch(u).then(function(r){if(!r.ok)throw new Error("provider");return r.json();}).then(function(j){return j.results||[];});
+}
+function normalize(r){
+  var b=r.basic||{},loc=(r.addresses||[]).filter(function(a){return a.address_purpose==="LOCATION";})[0]||(r.addresses||[])[0]||{},
+      tx=(r.taxonomies||[]).filter(function(t){return t.primary;})[0]||(r.taxonomies||[])[0]||{};
+  return {npi:r.number,name:cap(b.first_name)+" "+cap(b.last_name)+(b.credential?", "+b.credential:""),desc:tx.desc||"",
+    addr:cap(loc.address_1),city:cap(loc.city),st:loc.state,zip:String(loc.postal_code||"").slice(0,5),phone:String(loc.telephone_number||"").replace(/\D/g,"")};
+}
+function gather(zip,taxes,prefix){
+  return Promise.all(taxes.map(function(t){return npiQuery(prefix?zip.slice(0,3)+"*":zip,t);})).then(function(a){
+    var seen={},out=[];
+    [].concat.apply([],a).forEach(function(r){if(!seen[r.number]){seen[r.number]=1;out.push(normalize(r));}});
+    return out;
+  });
+}
+function search(){
+  var zip=$('zip').value.trim(),sp=$('sp').value;
+  if(!/^\d{5}$/.test(zip)){setStatus("Please enter a valid 5-digit ZIP code.",true,false);$('zip').focus();return;}
+  $('go').disabled=true;$('meta').textContent="Searching…";$('list').innerHTML="";
+  var p;
+  if(!PROVIDER_ENDPOINT){
+    $('demo').hidden=false;
+    p=Promise.resolve(DEMO.filter(function(d){return sp==="all"||d.desc.toLowerCase().indexOf(SPEC[sp][0].toLowerCase().split(",")[0])>-1;}));
+  }else{
+    p=gather(zip,SPEC[sp],false).then(function(a){return a.length>=8?a:gather(zip,SPEC[sp],true);});
+  }
+  p.then(function(items){
+    items=items.filter(function(d){return d.name.trim();}).sort(function(a,b){
+      return (a.zip===zip?0:1)-(b.zip===zip?0:1)||a.name.localeCompare(b.name);
+    });
+    render(items,zip);
+  }).catch(function(){
+    $('meta').textContent="";
+    $('list').innerHTML='<div class="empty">We couldn’t load providers right now. Please try again in a moment.<br><small>Technical detail: '+esc(err&&err.message||err)+' ('+esc(location.origin)+')</small></div>';
+  }).then(function(){$('go').disabled=false;});
+}
+function render(items,zip){
+  $('meta').textContent=items.length+" provider"+(items.length===1?"":"s")+" found near "+zip;
+  if(!items.length){$('list').innerHTML='<div class="empty">No providers found for that ZIP and specialty. Try a different specialty or a nearby ZIP code.</div>';return;}
+  $('list').innerHTML=items.map(function(d){
+    var maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.addr+" "+d.city+" "+d.st+" "+d.zip);
+    return '<div class="card"><div><h3>'+esc(d.name)+'</h3><p>'+esc(d.addr)+', '+esc(d.city)+', '+esc(d.st)+' '+esc(d.zip)+'</p>'+
+      (d.phone.length===10?'<p>'+esc(d.phone.replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2-$3'))+'</p>':'')+
+      '<span class="chip">'+esc(d.desc||"Physician")+'</span>'+(d.zip===zip?' <span class="chip near">Same ZIP</span>':'')+'</div>'+
+      '<div class="side">'+(d.phone.length===10?'<a class="b1" href="tel:'+esc(d.phone)+'">Call office</a>':'')+
+      '<a class="b2" href="'+esc(maps)+'" target="_blank" rel="noopener">Directions</a></div></div>';
+  }).join('');
+}
+
+$('locBtn').addEventListener('click',askLocation);
+$('f').addEventListener('submit',function(e){e.preventDefault();search();});
+$('sp').addEventListener('change',function(){if(/^\d{5}$/.test($('zip').value))search();});
+askLocation(); // ask the browser for location as soon as the page loads
+</script>
+</body>
+</html>
