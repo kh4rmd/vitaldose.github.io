@@ -169,10 +169,10 @@ function search(){
       return (a.zip===zip?0:1)-(b.zip===zip?0:1)||a.name.localeCompare(b.name);
     });
     render(items,zip);
-  }).catch(function(){
+  }).catch(function(err){
     $('meta').textContent="";
     $('list').innerHTML='<div class="empty">We couldn’t load providers right now. Please try again in a moment.<br><small>Technical detail: '+esc(err&&err.message||err)+' ('+esc(location.origin)+')</small></div>';
-  }).then(function(){$('go').disabled=false;});
+  }).then(function(){$('go').disabled=false;},function(){$('go').disabled=false;});
 }
 function render(items,zip){
   $('meta').textContent=items.length+" provider"+(items.length===1?"":"s")+" found near "+zip;
